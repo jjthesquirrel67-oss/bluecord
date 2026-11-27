@@ -1,0 +1,41 @@
+BLUECORD - SERVER PERMISSIONS, ROLES & GROUP CALLS
+
+INCLUDED
+- Server settings are restricted to the server owner.
+- Christmas Feast can also be managed by a verified platform admin.
+- Platform admins do not automatically own or manage other users' servers.
+- Server owners can enable/disable voice and video calls for their own server.
+- The calls setting is locked for non-owners, including platform admins.
+- Text-channel header includes a Discord-style Call button when calls are enabled.
+- The Call button joins the server's first voice channel; members can join the same channel.
+- Existing voice/video channel join controls are disabled when the owner turns calls off.
+- Server owners / authorized Christmas Feast admins can create custom roles, assign a role to a member by exact username, and delete roles.
+- Custom member roles are shown in the member list.
+- Channel creation is restricted to the server owner, or an authorized platform admin in Christmas Feast.
+- Invite links include the call setting and custom role definitions.
+
+NETLIFY DEPLOY
+Deploy the complete project folder, including:
+- bluecord-video-calls/index.html
+- netlify/functions/bluecord-admin-bootstrap.js
+
+Keep the existing Supabase environment variables configured in Netlify:
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY (server-side secret only)
+
+IMPORTANT SECURITY / DATA NOTES
+This build adds client-side permission checks and stores server roles/settings in the app's existing app-state storage. These UI checks are not a substitute for server-side authorization. A production multi-user deployment must also enforce owner/admin/role permissions with Supabase Row Level Security policies and trusted server functions before treating role changes or server customization as secure against a modified browser.
+
+The app's current server/member state model is not a complete Discord-style shared server database. Test with two accounts and verify that server membership, role assignments, and call toggles sync as expected in your deployment. Do not put the Supabase service-role key in browser code.
+
+GROUP CALL REQUIREMENTS
+- HTTPS (Netlify provides this)
+- Supabase Realtime enabled
+- Browser microphone/camera permission
+- WebRTC connectivity; restrictive networks may require TURN configuration for reliable calls
+
+CALL BEHAVIOR
+- Calls are group voice/video rooms associated with the server's voice channel.
+- The header Call button is available from text channels when the server owner has enabled calls.
+- The server owner alone can toggle the server-wide calls setting in Server Settings.

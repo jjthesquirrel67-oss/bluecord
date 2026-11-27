@@ -1,0 +1,39 @@
+BLUECORD FOR WINDOWS - AUTOMATIC UPDATES
+
+WHAT THIS ADDS
+- Bluecord checks GitHub Releases shortly after launch and every six hours.
+- New releases download automatically in the background.
+- When the download finishes, Bluecord asks the user to restart now or later.
+- Choosing Restart now installs the update. Users do not need to download a new installer manually.
+
+ONE-TIME SETUP REQUIRED
+Automatic updates need a GitHub repository to host release metadata and installer files.
+
+1. Create a GitHub repository named bluecord under jjthesquirrel67-oss (or tell me if you want a different repository name).
+2. Open package.json.
+3. Find the build.publish section and replace jjthesquirrel67-oss and bluecord with your GitHub account/organization and repository name. Do not include https:// or a slash.
+4. Push this project to that repository, including .github/workflows/build-windows.yml.
+5. For each future update, increase the version in package.json (for example 1.0.1 to 1.0.2), commit/push, and create/push a matching version tag:
+     git tag v1.0.2
+     git push origin v1.0.2
+6. GitHub Actions builds the Windows installer and publishes it as a GitHub Release. The release must include the .exe, latest.yml, and .blockmap files. Do not delete latest.yml.
+
+GITHUB ACTIONS PERMISSION
+The included workflow requests contents: write and uses the repository's built-in GITHUB_TOKEN. GitHub repository Actions settings must allow workflows to create releases.
+
+IMPORTANT FOR EXISTING INSTALLATIONS
+The Bluecord installer your friends already installed was built before the auto-updater was added. Those old installations cannot update themselves because they do not contain the updater code. Everyone must install this new updater-enabled build ONE TIME. After that, later releases can download and install automatically.
+
+BUILD ON WINDOWS
+1. Extract the project ZIP.
+2. Install Node.js LTS.
+3. Replace the GitHub owner/repository placeholders in package.json.
+4. Double-click build-windows.bat.
+5. The installer is created in dist.
+
+NOTES
+- The updater only works after the GitHub owner/repository is correctly configured and a release has been published.
+- Make the GitHub repository public if you want all users to update without authentication. Private repositories need a different authenticated update-hosting design.
+- Windows may show an unknown-publisher warning because this project has no code-signing certificate. Code signing is recommended before broad distribution.
+- The app still requires internet access for updates and online services.
+- This is an Electron wrapper around the included Bluecord web app; it does not add or repair app/backend features.

@@ -1,0 +1,31 @@
+name: Build and publish Bluecord Windows updates
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - name: Build and publish Windows installer and update metadata
+        run: npm run dist:win -- --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bluecord-Windows-Installer
+          path: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
